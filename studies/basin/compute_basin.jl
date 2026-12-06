@@ -211,7 +211,7 @@ function main(args=ARGS)
     settings = run_settings(preset)
     selection = split(get(options, "--case", settings["case"]), ',')
     mode = get(options, "--mode", "all")
-    default_output = joinpath(@__DIR__, preset == "paper" ? "data_paper" : "data")
+    default_output = joinpath(@__DIR__, "data")
     output = abspath(get(options, "--data", default_output))
     grid = settings["grid"]
     for (flag, table, key, value_type) in (

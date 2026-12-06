@@ -4,40 +4,33 @@
 
 - `settings.toml`: grid bounds/counts, fault durations, observation horizons and classification thresholds.
 - `compute_basin.jl`: equilibrium calculation, grid generation, cell classification and fault trajectories.
-- `plot.py`: computed cells and trajectories to PDF/PNG, with SVG export for the manuscript layout.
+- `plot.py`: computed cells and trajectories to PDF, PNG, and SVG in the manuscript layout.
 - `data/<case>/`: new numerical results and the effective configuration used for each run.
-- `data_paper/vsm/`: the saved 41 × 21 manuscript section and 0.10 s and 0.40 s trajectories.
-- `figures/`: standard plots use the name `vsm_basin_grid`. The manuscript figure uses `vsm_basin_fault_duration`.
+- `data/vsm/`: the saved 41 × 21 manuscript section and 0.10 s and 0.40 s trajectories.
+- `figures/`: the manuscript figure uses the name `vsm_basin_fault_duration`.
 
 ## Compute and plot
 
-Run from the repository root after the environment setup in the top-level README:
+Draw the bundled manuscript figure from the repository root after the environment setup in the top-level README:
 
 ```bash
-OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=8 julia +1.12.5 --project=. studies/basin/compute_basin.jl
 python studies/basin/plot.py
 ```
 
-The default is VSM (`vsm`), a 41 × 21 grid (861 simulations), and fault trajectories of 0.15 s and 0.50 s. The grid covers −2.25 to −0.20 rad and −0.55 to 0.08 Hz. Its bounds are cell edges; the simulated points are cell centers. Each cell's single sampled outcome represents its full area, not a verification of all states inside it.
+For new calculations, the default is VSM (`vsm`), a 41 × 21 grid (861 simulations), and fault trajectories of 0.15 s and 0.50 s. The grid covers −2.25 to −0.20 rad and −0.55 to 0.08 Hz. Its bounds are cell edges; the simulated points are cell centers. Each cell's single sampled outcome represents its full area, not a verification of all states inside it.
 
-### Manuscript figure
+### Recalculate the manuscript data
 
-Redraw the included 41 × 21 data from the repository root:
-
-```bash
-python studies/basin/plot.py --preset paper
-```
-
-To recalculate the manuscript data, use a new output directory:
+Use a separate output location for the recalculation:
 
 ```bash
 OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=8 julia +1.12.5 --project=. studies/basin/compute_basin.jl --preset paper --data .work/basin-paper
-python studies/basin/plot.py --preset paper --data .work/basin-paper --figures .work/figures
+python studies/basin/plot.py --data .work/basin-paper --figures .work/figures
 ```
 
 The `paper` preset in `settings.toml` simulates the centers of all 41 × 21 equal-sized cells (861 simulations) over those same grid bounds. It uses VSM, an L3 admittance magnitude of 1.19 p.u., a Bus 5 load conductance of 2.605 p.u., and fault durations of 0.10 s and 0.40 s. The base model supplies the other physical parameters. Each run records its effective settings in `run_record.toml`.
 
-With `--preset paper`, `plot.py` checks the configured grid and both trajectories, then writes `vsm_basin_fault_duration` in PNG, PDF, and SVG at 89 × 49 mm. The frequency axis shown in this figure starts at −0.50 Hz. Both commands use `studies/basin/data_paper` when `--data` is omitted.
+`plot.py` checks the configured grid and both trajectories, then writes `vsm_basin_fault_duration` in PNG, PDF, and SVG at 89 × 49 mm. The frequency axis shown in this figure starts at −0.50 Hz. The calculator and plotter use `studies/basin/data` when `--data` is omitted.
 
 ### Simulation options
 
@@ -47,16 +40,15 @@ For an initial coarse calculation, without replacing other results:
 
 ```bash
 OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=8 julia +1.12.5 --project=. studies/basin/compute_basin.jl --nx 15 --ny 9 --data /tmp/gfm-basin-coarse
-python studies/basin/plot.py --data /tmp/gfm-basin-coarse --figures /tmp/gfm-basin-coarse-figures
 ```
 
-`--nx` and `--ny` override the angle/frequency cell counts. Set physical bounds in `settings.toml`. `--horizon` and `--max-horizon` override the initial and extended observation times; require `0 < horizon <= max-horizon`. Equal horizons disable extension. `--case droop_fast,droop_slow,vsm` selects control cases. `--mode section` calculates only the grid; `--mode trajectories` calculates only the fault paths. The plotter can draw a section without trajectories; use the default `all` mode for the combined figure.
+`--nx` and `--ny` override the angle/frequency cell counts. Set physical bounds in `settings.toml`. `--horizon` and `--max-horizon` override the initial and extended observation times; require `0 < horizon <= max-horizon`. Equal horizons disable extension. `--case droop_fast,droop_slow,vsm` selects control cases. `--mode section` calculates only the grid; `--mode trajectories` calculates only the fault paths. Use the default `all` mode to produce both the grid and trajectories required by the manuscript plot.
 
-Use a new `--data` directory for each calculation. The plotter accepts the same parent `--data` directory and one `--case`. Each plotting preset writes its matching output files in `--figures`.
+The calculator refuses to overwrite a case that already contains data. Use `--data` to select a different output location for a new calculation. The plotter accepts the same parent `--data` directory and one `--case`.
 
 ## Saved results
 
-New runs under `data/<case>/` or `data_paper/<case>/` contain:
+New runs under `data/<case>/` contain:
 
 - `run_record.toml`: current physical parameters, control case and effective settings, including command-line overrides.
 - `pre_root.csv`, `post_root.csv`, `roots.csv`: full equilibrium states, their projected coordinates, residuals and largest real eigenvalues. Both roots must be stable.
@@ -65,7 +57,7 @@ New runs under `data/<case>/` or `data_paper/<case>/` contain:
 
 The bundled manuscript `section.csv` contains the centers, cell edges, and outcomes of all 861 simulations, including the individual GFM labels.
 
-Completed cells are flushed during calculation. On successful completion, the section is sorted in grid order. An interrupted batch may leave a partial CSV; the plotter reports missing cells and shows them in white. Such a partial plot is an exploratory result.
+Completed cells are flushed during calculation. On successful completion, the section is sorted in grid order. An interrupted batch may leave a partial CSV. The manuscript plot requires all configured cells and both trajectories.
 
 ## Section and classification
 
