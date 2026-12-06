@@ -209,10 +209,14 @@ function main(args=ARGS)
     end
     preset = get(options, "--preset", "default")
     settings = run_settings(preset)
-    selection = split(get(options, "--case", settings["case"]), ',')
+    selection = Set(split(get(options, "--case", settings["case"]), ','))
     mode = get(options, "--mode", "all")
     default_output = joinpath(@__DIR__, "data")
     output = abspath(get(options, "--data", default_output))
+    multiple_cases = length(selection) > 1
+    if multiple_cases && (output == default_output || isfile(joinpath(output, "run_record.toml")))
+        error("Choose a separate --data directory for multiple cases.")
+    end
     grid = settings["grid"]
     for (flag, table, key, value_type) in (
         ("--horizon", settings, "horizon_s", Float64),
@@ -232,11 +236,11 @@ function main(args=ARGS)
     all(d->isfinite(d) && d>0,settings["fault_durations_s"]) || error("Fault durations must be positive and finite")
     length(unique(settings["fault_durations_s"])) == length(settings["fault_durations_s"]) || error("Duplicate fault durations")
     rows = readcases()
-    issubset(Set(selection),Set(r["case"] for r in rows)) || error("Unknown case")
+    issubset(selection,Set(r["case"] for r in rows)) || error("Unknown case")
     BLAS.set_num_threads(1)
     for row in rows
         row["case"] in selection || continue
-        dir = joinpath(output,row["case"])
+        dir = multiple_cases ? joinpath(output,row["case"]) : output
         c = section_config(load_config(PARAMETERS_FILE, row), settings)
         prepare_output(dir,row; kind="basin",section="studies/basin/settings.toml",
                        options=Dict("mode"=>mode,"preset"=>preset,"effective_settings"=>settings))

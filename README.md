@@ -63,7 +63,7 @@ For time-domain studies, `compute_time_domain.jl` saves numerical results to `da
 | Combined four-panel time-response layout (candidate) | Time-domain `data/droop_fast`, `data/droop_slow`, `data/vsm` | [Two-column PDF](studies/time_domain/figures/time_response_overview.pdf) | `python studies/time_domain/plot_time_series.py --layout wide` |
 | VSM power flows across fault clearing | Time-domain `data/vsm/observations.csv.gz`, stage-exact records at 1.10 s | [Compact PDF](studies/time_domain/figures/power_flow_vsm_fault_vs_post.pdf); [full reference](studies/time_domain/figures/power_flow_vsm_fault_vs_post_full.pdf) | `python studies/time_domain/plot_power_flow.py` |
 | Stable-equilibrium power-flow comparison (candidate) | Time-domain `data/vsm/pre_root.csv`, `post_root.csv`, `equilibria.csv` | [Compact PDF](studies/time_domain/figures/power_flow_vsm_equilibria.pdf); [full reference](studies/time_domain/figures/power_flow_vsm_equilibria_full.pdf) | `python studies/time_domain/plot_power_flow.py --comparison equilibria` |
-| VSM basin grid / fault duration | [Basin study](studies/basin/), `data/vsm/` | [Manuscript figure](studies/basin/figures/vsm_basin_fault_duration.pdf) | `python studies/basin/plot.py` |
+| VSM basin grid / fault duration | [Basin study](studies/basin/), `data/` | [Manuscript figure](studies/basin/figures/vsm_basin_fault_duration.pdf) | `python studies/basin/plot.py` |
 
 The new Basin grid is computed locally without an external archive. Its figure, the equilibrium plots and combined time-response layout are candidates rather than additional adopted manuscript figures.
 

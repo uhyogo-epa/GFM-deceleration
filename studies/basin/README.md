@@ -5,8 +5,7 @@
 - `settings.toml`: grid bounds/counts, fault durations, observation horizons and classification thresholds.
 - `compute_basin.jl`: equilibrium calculation, grid generation, cell classification and fault trajectories.
 - `plot.py`: computed cells and trajectories to PDF, PNG, and SVG in the manuscript layout.
-- `data/<case>/`: new numerical results and the effective configuration used for each run.
-- `data/vsm/`: the saved 123 × 63 manuscript section and 0.10 s and 0.40 s trajectories.
+- `data/`: the saved 123 × 63 VSM manuscript section, the 0.10 s and 0.40 s trajectories, and the effective run settings.
 - `figures/`: the manuscript figure uses the name `vsm_basin_fault_duration`.
 
 ## Compute and plot
@@ -44,11 +43,11 @@ OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=8 julia +1.12.5 --project=. studies/bas
 
 `--nx` and `--ny` override the angle/frequency cell counts. Set physical bounds in `settings.toml`. `--horizon` and `--max-horizon` override the initial and extended observation times; require `0 < horizon <= max-horizon`. Equal horizons disable extension. `--case droop_fast,droop_slow,vsm` selects control cases. `--mode section` calculates only the grid; `--mode trajectories` calculates only the fault paths. Use the default `all` mode to produce both the grid and trajectories required by the manuscript plot.
 
-The calculator refuses to overwrite a case that already contains data. Use `--data` to select a different output location for a new calculation. The plotter accepts the same parent `--data` directory and one `--case`.
+The calculator refuses to overwrite existing results. Use `--data` to select an output directory for a new calculation. A single case writes directly to that directory. A batch of cases requires a separate `--data` directory and writes one subdirectory per case. The plotter accepts the same `--data` directory and one `--case`.
 
 ## Saved results
 
-New runs under `data/<case>/` contain:
+A complete run saves the following files:
 
 - `run_record.toml`: current physical parameters, control case and effective settings, including command-line overrides.
 - `pre_root.csv`, `post_root.csv`, `roots.csv`: full equilibrium states, their projected coordinates, residuals and largest real eigenvalues. Both roots must be stable.

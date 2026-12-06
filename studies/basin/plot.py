@@ -172,18 +172,21 @@ def main():
     # Accept the previously documented manuscript command.
     parser.add_argument("--preset", choices=("paper",), help=argparse.SUPPRESS)
     parser.add_argument("--case", default="vsm")
-    parser.add_argument("--data", type=Path, help="Parent directory containing the case folder")
+    parser.add_argument("--data", type=Path, help="Directory containing the data files or case folders")
     parser.add_argument("--figures", type=Path, default=HERE/"figures")
     args = parser.parse_args()
     data = args.data or HERE/"data"
-    directory = data/args.case
+    directory = data if (data/"run_record.toml").is_file() else data/args.case
     summary = directory/"trajectories.csv"
     required = [directory/name for name in ("section.csv", "roots.csv", "run_record.toml")]
     if any(not path.is_file() for path in (*required, summary)):
         parser.error("Missing grid or trajectory data. See the study README for the manuscript calculation command.")
-    points, roots = [pd.read_csv(path) for path in required[:2]]
     with required[2].open("rb") as stream:
-        settings = tomllib.load(stream)["options"]["effective_settings"]
+        record = tomllib.load(stream)
+    if record["case"]["case"] != args.case:
+        parser.error(f"Case {args.case!r} does not match the saved data in {directory}.")
+    points, roots = [pd.read_csv(path) for path in required[:2]]
+    settings = record["options"]["effective_settings"]
     grid = settings["grid"]
     view = (grid["angle_min_rad"], grid["angle_max_rad"], grid["frequency_min_hz"], grid["frequency_max_hz"])
     nx, ny = grid["angle_cells"], grid["frequency_cells"]
