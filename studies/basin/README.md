@@ -4,9 +4,10 @@
 
 - `settings.toml`: grid bounds/counts, fault durations, observation horizons and classification thresholds.
 - `compute_basin.jl`: equilibrium calculation, grid generation, cell classification and fault trajectories.
-- `plot.py`: computed cells and trajectories to PDF/PNG in the standard or single-column manuscript layout.
+- `plot.py`: computed cells and trajectories to PDF/PNG, with SVG export for the manuscript layout.
 - `data/<case>/`: new numerical results and the effective configuration used for each run.
-- `figures/`: figures. New grid figures use the name `vsm_basin_grid`; the existing manuscript figure is retained separately.
+- `data_paper/vsm/`: the saved 41 × 21 manuscript section and 0.10 s and 0.40 s trajectories.
+- `figures/`: standard plots use the name `vsm_basin_grid`. The manuscript figure uses `vsm_basin_fault_duration`.
 
 ## Compute and plot
 
@@ -21,14 +22,22 @@ The default is VSM (`vsm`), a 41 × 21 grid (861 simulations), and fault traject
 
 ### Manuscript figure
 
+Redraw the included 41 × 21 data from the repository root:
+
+```bash
+python studies/basin/plot.py --preset paper
+```
+
+To recalculate the manuscript data, use a new output directory:
+
 ```bash
 OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=8 julia +1.12.5 --project=. studies/basin/compute_basin.jl --preset paper --data .work/basin-paper
 python studies/basin/plot.py --preset paper --data .work/basin-paper --figures .work/figures
 ```
 
-The `paper` preset in `settings.toml` simulates the centers of all 123 × 63 equal-sized cells (7749 simulations) over those same grid bounds. It uses VSM, an L3 admittance magnitude of 1.19 p.u., a Bus 5 load conductance of 2.605 p.u., and fault durations of 0.10 s and 0.40 s. The base model supplies the other physical parameters. The preset and its effective settings are recorded in `run_record.toml`.
+The `paper` preset in `settings.toml` simulates the centers of all 41 × 21 equal-sized cells (861 simulations) over those same grid bounds. It uses VSM, an L3 admittance magnitude of 1.19 p.u., a Bus 5 load conductance of 2.605 p.u., and fault durations of 0.10 s and 0.40 s. The base model supplies the other physical parameters. Each run records its effective settings in `run_record.toml`.
 
-With `--preset paper`, `plot.py` checks the configured grid and both trajectories, then writes `vsm_basin_paper.png` and `vsm_basin_paper.pdf` at 89 × 49 mm. The frequency axis shown in this figure starts at −0.50 Hz. Both commands use `studies/basin/data_paper` when `--data` is omitted.
+With `--preset paper`, `plot.py` checks the configured grid and both trajectories, then writes `vsm_basin_fault_duration` in PNG, PDF, and SVG at 89 × 49 mm. The frequency axis shown in this figure starts at −0.50 Hz. Both commands use `studies/basin/data_paper` when `--data` is omitted.
 
 ### Simulation options
 
@@ -43,16 +52,18 @@ python studies/basin/plot.py --data /tmp/gfm-basin-coarse --figures /tmp/gfm-bas
 
 `--nx` and `--ny` override the angle/frequency cell counts. Set physical bounds in `settings.toml`. `--horizon` and `--max-horizon` override the initial and extended observation times; require `0 < horizon <= max-horizon`. Equal horizons disable extension. `--case droop_fast,droop_slow,vsm` selects control cases. `--mode section` calculates only the grid; `--mode trajectories` calculates only the fault paths. The plotter can draw a section without trajectories; use the default `all` mode for the combined figure.
 
-Existing nonempty case directories are never overwritten: use a new `--data` directory for each experiment. The plotter accepts the same parent `--data` directory and one `--case`. Plots replace only their matching grid PNG/PDF in `--figures`. The old manuscript PNG/PDF/SVG is not changed by this workflow.
+Use a new `--data` directory for each calculation. The plotter accepts the same parent `--data` directory and one `--case`. Each plotting preset writes its matching output files in `--figures`.
 
 ## Saved results
 
-Each `data/<case>/` contains:
+New runs under `data/<case>/` or `data_paper/<case>/` contain:
 
 - `run_record.toml`: current physical parameters, control case and effective settings, including command-line overrides.
 - `pre_root.csv`, `post_root.csv`, `roots.csv`: full equilibrium states, their projected coordinates, residuals and largest real eigenvalues. Both roots must be stable.
 - `section.csv`: grid indices, centers, cell edges, classification, actual observation time, extension flag, solver status, runtime, individual GFM labels and full initial/final states.
 - `trajectory_<duration>.csv`, `trajectories.csv`: fault/post-fault projections and per-trajectory classification/timing.
+
+The bundled manuscript `section.csv` contains the centers, cell edges, and outcomes of all 861 simulations, including the individual GFM labels.
 
 Completed cells are flushed during calculation. On successful completion, the section is sorted in grid order. An interrupted batch may leave a partial CSV; the plotter reports missing cells and shows them in white. Such a partial plot is an exploratory result.
 
@@ -63,7 +74,3 @@ Only the internal angles and frequency coordinates of GFMs at buses 2/3/7 are ch
 Recovery requires all GFMs to satisfy the final phase-error, tail frequency and tail phase-width thresholds. Phase error is measured modulo 2π, so recovery after a phase slip is included. Persistent negative/positive rotation requires a net shift exceeding two turns and rotation in the same direction in all three tail windows, plus a minimum tail-average rotation rate. A rotating individual GFM is sufficient for the corresponding group label. Otherwise the point is unresolved. Solver failures have a separate label. The thresholds are explicit in `settings.toml`; an unresolved point is never silently assigned to either basin.
 
 The grid uses blue for recovery and orange for negative running. Positive running, unresolved and numerical failures have separate colors/legend entries if present. There is no Mixed-triangle band. These are finite-time classifications, not proofs of asymptotic attraction. In particular, the physical fault trajectories are projections of full-state motions outside this prescribed initial-state section: the background color beneath a clearing marker does not determine that trajectory's outcome.
-
-## Preserved earlier data and figure
-
-The existing `vsm_basin_fault_duration` PNG/PDF/SVG and `data/roots.csv` are retained. That figure uses the earlier network parameters and the supplied 376-point background; its point/trajectory CSV archive has not yet been supplied here. It is not the output of the new grid calculation. The new plotter reads `data/<case>/` only.

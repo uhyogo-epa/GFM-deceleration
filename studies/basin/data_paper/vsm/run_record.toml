@@ -1,0 +1,53 @@
+kind = "basin"
+section_text = """case = \"vsm\"\nfault_durations_s = [0.15]\nfault_conductance_pu = 20.0\nhorizon_s = 30.0\nmax_horizon_s = 60.0\nsection_save_s = 0.2\nstrict = true\n\n# Each cell is represented by one simulation at its center.\n[grid]\nangle_min_rad = -2.25\nangle_max_rad = -0.20\nangle_cells = 41\nfrequency_min_hz = -0.55\nfrequency_max_hz = 0.08\nfrequency_cells = 21\n\n[classification]\ntail_max_s = 50.0\ntail_divisor = 3.0\nrecovery_df_Hz = 0.0001\nrecovery_phase_rad = 0.002\nrecovery_width_rad = 0.005\nrunning_min_turns = 2.0\nrunning_tail_start = 0.4\nrunning_windows = 3\nrunning_window_turns = 0.2\nrunning_rate_turns_per_s = 0.0001\n"""
+config_text = """# Shared physical parameters, network topology and numerical settings.\nG = 2.27\nB = 1.0\nfault_G = 20.0\nfault_on = 1.0\nclearing = 1.15\nlines = [[0.1209434790198695, 0.4513672085462936], [0.051455078549208895, 0.1920329674530951], [0.25881904510252074, 0.9659258262890683], [0.11711269009163834, 0.4370705096330626], [0.13550735345681714, 0.5057203279000357], [0.1209434790198695, 0.4513672085462936], [0.1437883583902893, 0.5366254590494824], [0.11927144935600034, 0.44512710888897156], [0.04050376292684206, 0.15116210114069928], [0.1531473639659886, 0.5715537433663126], [0.02888605414090633, 0.1078042216840478]]\n\n[[machines]]\n\"bus\" = 1.0\n\"droop₊Kq\" = 0.05\n\"droop₊Pset\" = 0.5\n\"droop₊Qset\" = 0.16370094127236381\n\"droop₊Vset\" = 1.0\n\"droop₊τ_q\" = 0.02\n\"droop₊ω0\" = 376.99111843077515\n\"vsrc₊C\" = 0.1086\n\"vsrc₊CC1_F\" = 1.0\n\"vsrc₊CC1_Fcoupl\" = 1.0\n\"vsrc₊CC1_KI\" = 0.0018\n\"vsrc₊CC1_KP\" = 0.9817\n\"vsrc₊I_max\" = 1.2\n\"vsrc₊Lf\" = 0.0196\n\"vsrc₊Lg\" = 0.0209\n\"vsrc₊R_virt\" = 0.0\n\"vsrc₊Rf\" = 0.0139\n\"vsrc₊Rg\" = 0.01\n\"vsrc₊VC_F\" = 1.0\n\"vsrc₊VC_Fcoupl\" = 1.0\n\"vsrc₊VC_KI\" = 0.0273\n\"vsrc₊VC_KP\" = 1.4476\n\"vsrc₊X_virt\" = 0.0\n\"vsrc₊filter₊connected\" = 1.0\n\"vsrc₊ω0\" = 376.99111843077515\n\n[[machines]]\n\"bus\" = 2.0\n\"droop₊Kq\" = 0.05\n\"droop₊Pset\" = 0.4\n\"droop₊Qset\" = 0.197690040391902\n\"droop₊Vset\" = 1.0\n\"droop₊τ_q\" = 0.02\n\"droop₊ω0\" = 376.99111843077515\n\"vsrc₊C\" = 0.1086\n\"vsrc₊CC1_F\" = 1.0\n\"vsrc₊CC1_Fcoupl\" = 1.0\n\"vsrc₊CC1_KI\" = 0.0018\n\"vsrc₊CC1_KP\" = 0.9817\n\"vsrc₊I_max\" = 1.2\n\"vsrc₊Lf\" = 0.0196\n\"vsrc₊Lg\" = 0.0209\n\"vsrc₊R_virt\" = 0.0\n\"vsrc₊Rf\" = 0.0139\n\"vsrc₊Rg\" = 0.01\n\"vsrc₊VC_F\" = 1.0\n\"vsrc₊VC_Fcoupl\" = 1.0\n\"vsrc₊VC_KI\" = 0.0273\n\"vsrc₊VC_KP\" = 1.4476\n\"vsrc₊X_virt\" = 0.0\n\"vsrc₊filter₊connected\" = 1.0\n\"vsrc₊ω0\" = 376.99111843077515\n\n[[machines]]\n\"bus\" = 3.0\n\"droop₊Kq\" = 0.05\n\"droop₊Pset\" = 0.4\n\"droop₊Qset\" = 0.11248584940369824\n\"droop₊Vset\" = 1.0\n\"droop₊τ_q\" = 0.02\n\"droop₊ω0\" = 376.99111843077515\n\"vsrc₊C\" = 0.1086\n\"vsrc₊CC1_F\" = 1.0\n\"vsrc₊CC1_Fcoupl\" = 1.0\n\"vsrc₊CC1_KI\" = 0.0018\n\"vsrc₊CC1_KP\" = 0.9817\n\"vsrc₊I_max\" = 1.2\n\"vsrc₊Lf\" = 0.0196\n\"vsrc₊Lg\" = 0.0209\n\"vsrc₊R_virt\" = 0.0\n\"vsrc₊Rf\" = 0.0139\n\"vsrc₊Rg\" = 0.01\n\"vsrc₊VC_F\" = 1.0\n\"vsrc₊VC_Fcoupl\" = 1.0\n\"vsrc₊VC_KI\" = 0.0273\n\"vsrc₊VC_KP\" = 1.4476\n\"vsrc₊X_virt\" = 0.0\n\"vsrc₊filter₊connected\" = 1.0\n\"vsrc₊ω0\" = 376.99111843077515\n\n[[machines]]\n\"bus\" = 7.0\n\"droop₊Kq\" = 0.05\n\"droop₊Pset\" = 0.4\n\"droop₊Qset\" = 0.05232080478579085\n\"droop₊Vset\" = 1.0\n\"droop₊τ_q\" = 0.02\n\"droop₊ω0\" = 376.99111843077515\n\"vsrc₊C\" = 0.1086\n\"vsrc₊CC1_F\" = 1.0\n\"vsrc₊CC1_Fcoupl\" = 1.0\n\"vsrc₊CC1_KI\" = 0.0018\n\"vsrc₊CC1_KP\" = 0.9817\n\"vsrc₊I_max\" = 1.2\n\"vsrc₊Lf\" = 0.0196\n\"vsrc₊Lg\" = 0.0209\n\"vsrc₊R_virt\" = 0.0\n\"vsrc₊Rf\" = 0.0139\n\"vsrc₊Rg\" = 0.01\n\"vsrc₊VC_F\" = 1.0\n\"vsrc₊VC_Fcoupl\" = 1.0\n\"vsrc₊VC_KI\" = 0.0273\n\"vsrc₊VC_KP\" = 1.4476\n\"vsrc₊X_virt\" = 0.0\n\"vsrc₊filter₊connected\" = 1.0\n\"vsrc₊ω0\" = 376.99111843077515\n\n# Network topology, solver and equilibrium initialization.\n[\"network\"]\n\"gfm_buses\" = [1, 2, 3, 7]\n\"remote_buses\" = [2, 3, 7]\n\"slack_bus\" = 6\n\"load_bus\" = 5\n\"fault_bus\" = 4\n\"opened_lines\" = [7]\n\"branches\" = [[1, 4], [4, 6], [5, 6], [3, 5], [2, 3], [2, 5], [4, 5], [2, 8], [2, 7], [7, 8], [5, 8]]\n\"command_norm_regularizer\" = 1e-06\n\n[\"solver\"]\n\"reltol\" = 1e-09\n\"abstol\" = 1e-11\n\"dtmax_s\" = 0.005\n\"maxiters\" = 100000000\n\"strict_reltol\" = 1e-10\n\"strict_abstol\" = 1e-12\n\"strict_dtmax_s\" = 0.0025\n\"pre_save_s\" = 0.01\n\"fault_save_s\" = 0.0005\n\"post_save_s\" = 0.02\n\n[\"cases\"]\n\"main\" = [\"droop_fast\", \"droop_slow\", \"vsm\"]\n\n[\"initialization\"]\n\"minimum_prefault_load_voltage_pu\" = 0.98\n\n[\"seeds\"]\n\n[\"seeds\".\"main\"]\n\"pre\" = \"models/prefault_equilibrium_guess.csv\"\n\"post\" = \"models/postfault_equilibrium_guess.csv\"\n"""
+
+[options]
+L3_X_pu = 0.8117023750328305
+load_G_pu = 2.605
+mode = "fine_41x21"
+load_B_pu = 1.0
+L2_abs_admittance_pu = 5.029999999999999
+L3_R_pu = 0.21749499588447122
+L3_abs_admittance_pu = 1.19
+
+    [options.effective_settings]
+    strict = true
+    section_save_s = 0.2
+    fault_conductance_pu = 20.0
+    case = "vsm"
+    max_horizon_s = 60.0
+    fault_durations_s = [0.1, 0.4]
+    horizon_s = 30.0
+
+        [options.effective_settings.classification]
+        recovery_df_Hz = 0.0001
+        recovery_width_rad = 0.005
+        running_tail_start = 0.4
+        running_windows = 3
+        running_window_turns = 0.2
+        running_min_turns = 2.0
+        tail_divisor = 3.0
+        tail_max_s = 50.0
+        running_rate_turns_per_s = 0.0001
+        recovery_phase_rad = 0.002
+
+        [options.effective_settings.grid]
+        angle_min_rad = -2.25
+        frequency_max_hz = 0.08
+        angle_cells = 41
+        angle_max_rad = -0.2
+        frequency_min_hz = -0.55
+        frequency_cells = 21
+
+[case]
+taup = ""
+omega_d = "50"
+mp = "0.05"
+D2 = "100"
+case = "vsm"
+config = "parameters.toml"
+horizon = "1000"
+control = "VSM"
+D1 = "0"
+H = "2.5"

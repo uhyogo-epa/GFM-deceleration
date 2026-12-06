@@ -194,7 +194,7 @@ def draw_paper(points, roots, traces, view, output):
     box = legend.get_window_extent(fig.canvas.get_renderer())
     if not (ax.bbox.x0 <= box.x0 and box.x1 <= ax.bbox.x1):
         raise ValueError("The legend does not fit within the single-column layout")
-    for extension in ("png", "pdf"):
+    for extension in ("png", "pdf", "svg"):
         fig.savefig(f"{output}.{extension}", dpi=600)
     plt.close(fig)
 
@@ -307,7 +307,8 @@ def main():
         traces_by_duration = dict(zip(durations, traces, strict=True))
         paper_view = (*view[:2], max(view[2], -.50), view[3])
         destination.mkdir(parents=True, exist_ok=True)
-        draw_paper(points, roots.set_index("stage"), traces_by_duration, paper_view, destination/f"{name}_paper")
+        draw_paper(points, roots.set_index("stage"), traces_by_duration, paper_view,
+                   destination/f"{name}_fault_duration")
     else:
         destination.mkdir(parents=True, exist_ok=True)
         draw_default(points, roots, traces, view, partial, destination/f"{name}_grid")

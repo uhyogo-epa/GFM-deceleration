@@ -1,0 +1,3 @@
+filename,duration_s,fault_G_pu,horizon_s,classification,retcode,runtime_s,b1_classification,b2_classification,b3_classification,b7_classification
+trajectory_0.1.csv,0.1,20.0,30.0,negative_running,Success,11.528920888900757,recovery,negative_running,negative_running,negative_running
+trajectory_0.4.csv,0.4,20.0,30.0,recovery,Success,1.050497055053711,recovery,recovery,recovery,recovery

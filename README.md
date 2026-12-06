@@ -17,8 +17,6 @@ The fault is represented at the Bus 4 end of L7. The reference Droop/VSM runs ap
 
 `studies/` contains these two studies. Each keeps its own scripts, numerical results in `data/`, and plots in `figures/`. Shared equations, physical parameters, solver settings are in [models](models/). The [complete model specification](docs/model.md) gives the equations, line impedances, controller parameters, switching and initialization in one page.
 
-The Basin study can generate its own regular grid and equilibria from the current model, then plot each cell's computed outcome. It observes each point for 30 s and extends unresolved points to 60 s. The previously supplied 376-point manuscript figure and existing data are retained separately; their original point/trajectory archive is still unavailable.
-
 ## Environment setup
 
 Prerequisites: Julia **1.12.5**, Python **3.12+** with `venv` and `pip`, a Bash-compatible shell, and `gzip`. On Windows, use WSL for these commands. Internet access is needed for the initial dependency installation. Run commands from the repository root.
