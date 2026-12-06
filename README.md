@@ -17,8 +17,6 @@ The fault is represented at the Bus 4 end of L7. The reference Droop/VSM runs ap
 
 `studies/` contains these two studies. Each keeps its own scripts, numerical results in `data/`, and plots in `figures/`. Shared equations, physical parameters, solver settings are in [models](models/). The [complete model specification](docs/model.md) gives the equations, line impedances, controller parameters, switching and initialization in one page.
 
-The shared model uses L2/L3 admittance magnitudes of 5.03/1.19 pu and a Bus 5 load conductance of 2.605 pu. The time-domain data and figures are computed with these parameters. The supplied Basin figure retains its own provenance in the basin study guide.
-
 The Basin study can generate its own regular grid and equilibria from the current model, then plot each cell's computed outcome. It observes each point for 30 s and extends unresolved points to 60 s. The previously supplied 376-point manuscript figure and existing data are retained separately; their original point/trajectory archive is still unavailable.
 
 ## Environment setup

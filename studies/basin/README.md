@@ -66,4 +66,4 @@ The grid uses blue for recovery and orange for negative running. Positive runnin
 
 ## Preserved earlier data and figure
 
-The existing `vsm_basin_fault_duration` PNG/PDF/SVG and `data/roots.csv` are retained. That figure uses the earlier network parameters and the supplied 376-point background; its point/trajectory CSV archive has not yet been supplied here. It is not the output of the new grid calculation. `import_data.py` is also retained as the optional helper that extracts those old CSVs from a local ZIP/directory; it does not download anything and is not used by the grid workflow. The new plotter reads `data/<case>/` only.
+The existing `vsm_basin_fault_duration` PNG/PDF/SVG and `data/roots.csv` are retained. That figure uses the earlier network parameters and the supplied 376-point background; its point/trajectory CSV archive has not yet been supplied here. It is not the output of the new grid calculation. The new plotter reads `data/<case>/` only.
