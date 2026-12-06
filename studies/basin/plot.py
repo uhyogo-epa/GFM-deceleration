@@ -146,7 +146,7 @@ def draw_paper(points, roots, traces, view, output):
     handles = [Patch(facecolor=color, label=label)
                for name, (color, label) in OUTCOMES.items() if name in classes]
     handles += [
-        Line2D([], [], color="#555555", ls="--", label="Fault-on path"),
+        Line2D([], [], color="#555555", lw=1.15, ls=(0, (1.5, .75)), label="Fault-on path"),
         Line2D([], [], color="#555555", label="Post-fault path"),
         Line2D([], [], marker="s", ls="", color="#292620", label="Pre-fault equilibrium"),
         Line2D([], [], marker="*", ls="", mfc="#ffd859", mec="#292620",

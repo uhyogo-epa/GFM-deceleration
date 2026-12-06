@@ -10,10 +10,10 @@ strict = true
 [grid]
 angle_min_rad = -2.25
 angle_max_rad = -0.20
-angle_cells = 41
+angle_cells = 123
 frequency_min_hz = -0.55
 frequency_max_hz = 0.08
-frequency_cells = 21
+frequency_cells = 63
 
 [classification]
 tail_max_s = 50.0
@@ -33,8 +33,8 @@ case = "vsm"
 fault_durations_s = [0.10, 0.40]
 
 [paper.grid]
-angle_cells = 41
-frequency_cells = 21
+angle_cells = 123
+frequency_cells = 63
 
 [paper.physical]
 L3_admittance_pu = 1.19

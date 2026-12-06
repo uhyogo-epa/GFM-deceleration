@@ -5,7 +5,7 @@ config_text = """# Shared physical parameters, network topology and numerical se
 [options]
 L3_X_pu = 0.8117023750328305
 load_G_pu = 2.605
-mode = "fine_41x21"
+mode = "grid_123x63"
 load_B_pu = 1.0
 L2_abs_admittance_pu = 5.029999999999999
 L3_R_pu = 0.21749499588447122
@@ -35,10 +35,10 @@ L3_abs_admittance_pu = 1.19
         [options.effective_settings.grid]
         angle_min_rad = -2.25
         frequency_max_hz = 0.08
-        angle_cells = 41
+        angle_cells = 123
         angle_max_rad = -0.2
         frequency_min_hz = -0.55
-        frequency_cells = 21
+        frequency_cells = 63
 
 [case]
 taup = ""

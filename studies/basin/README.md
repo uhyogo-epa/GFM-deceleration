@@ -6,7 +6,7 @@
 - `compute_basin.jl`: equilibrium calculation, grid generation, cell classification and fault trajectories.
 - `plot.py`: computed cells and trajectories to PDF, PNG, and SVG in the manuscript layout.
 - `data/<case>/`: new numerical results and the effective configuration used for each run.
-- `data/vsm/`: the saved 41 × 21 manuscript section and 0.10 s and 0.40 s trajectories.
+- `data/vsm/`: the saved 123 × 63 manuscript section and 0.10 s and 0.40 s trajectories.
 - `figures/`: the manuscript figure uses the name `vsm_basin_fault_duration`.
 
 ## Compute and plot
@@ -17,7 +17,7 @@ Draw the bundled manuscript figure from the repository root after the environmen
 python studies/basin/plot.py
 ```
 
-For new calculations, the default is VSM (`vsm`), a 41 × 21 grid (861 simulations), and fault trajectories of 0.15 s and 0.50 s. The grid covers −2.25 to −0.20 rad and −0.55 to 0.08 Hz. Its bounds are cell edges; the simulated points are cell centers. Each cell's single sampled outcome represents its full area, not a verification of all states inside it.
+For new calculations, the default is VSM (`vsm`), a 123 × 63 grid (7,749 simulations), and fault trajectories of 0.15 s and 0.50 s. The grid covers −2.25 to −0.20 rad and −0.55 to 0.08 Hz. Its bounds are cell edges; the simulated points are cell centers. Each cell's single sampled outcome represents its full area, not a verification of all states inside it.
 
 ### Recalculate the manuscript data
 
@@ -28,7 +28,7 @@ OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=8 julia +1.12.5 --project=. studies/bas
 python studies/basin/plot.py --data .work/basin-paper --figures .work/figures
 ```
 
-The `paper` preset in `settings.toml` simulates the centers of all 41 × 21 equal-sized cells (861 simulations) over those same grid bounds. It uses VSM, an L3 admittance magnitude of 1.19 p.u., a Bus 5 load conductance of 2.605 p.u., and fault durations of 0.10 s and 0.40 s. The base model supplies the other physical parameters. Each run records its effective settings in `run_record.toml`.
+The `paper` preset in `settings.toml` simulates the centers of all 123 × 63 equal-sized cells (7,749 simulations) over those same grid bounds. It uses VSM, an L3 admittance magnitude of 1.19 p.u., a Bus 5 load conductance of 2.605 p.u., and fault durations of 0.10 s and 0.40 s. The base model supplies the other physical parameters. Each run records its effective settings in `run_record.toml`.
 
 `plot.py` checks the configured grid and both trajectories, then writes `vsm_basin_fault_duration` in PNG, PDF, and SVG at 89 × 49 mm. The frequency axis shown in this figure starts at −0.50 Hz. The calculator and plotter use `studies/basin/data` when `--data` is omitted.
 
@@ -55,7 +55,7 @@ New runs under `data/<case>/` contain:
 - `section.csv`: grid indices, centers, cell edges, classification, actual observation time, extension flag, solver status, runtime, individual GFM labels and full initial/final states.
 - `trajectory_<duration>.csv`, `trajectories.csv`: fault/post-fault projections and per-trajectory classification/timing.
 
-The bundled manuscript `section.csv` contains the centers, cell edges, and outcomes of all 861 simulations, including the individual GFM labels.
+The bundled manuscript `section.csv` contains the centers, edges, outcomes and individual GFM labels for all 7,749 cells. The bundled run record lists the grid used under `options.effective_settings.grid`.
 
 Completed cells are flushed during calculation. On successful completion, the section is sorted in grid order. An interrupted batch may leave a partial CSV. The manuscript plot requires all configured cells and both trajectories.
 
