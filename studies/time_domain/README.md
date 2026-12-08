@@ -86,7 +86,7 @@ All time-response axes have a four-sided frame with inward ticks on all sides; o
 
 The manuscript uses only `power_flow_vsm_fault_vs_post.pdf`, a single drawing with both clearing-time snapshots. The old pre-fault and clearing +1 s figures have been removed from the current figure set.
 
-The dashed line at 1.2 pu in the current panel is labeled `Current limit: 1.2 pu`. Its value is read from the saved `vsrc₊I_max` parameter. It marks the current-controller reference magnitude limit; it is not a hard bound on the plotted grid-side current.
+The dashed line at 1.2 pu in the current panel is labeled `Current reference limit: 1.2 pu`. Its value is read from the saved `vsrc₊I_max` parameter. It marks the current-controller reference magnitude limit; it is not a hard bound on the plotted grid-side current.
 
 Across clearing, the saved grid-side-current components and capacitor-side active-power feedback have zero jump in VSM. Terminal powers can jump because terminal-bus voltages are algebraic network outputs. This figure illustrates instantaneous network redistribution and must not be read as an instantaneous jump of primary-control power feedback.
 
